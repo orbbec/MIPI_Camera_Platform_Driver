@@ -23,12 +23,13 @@ This repository contains driver files for Orbbec GMSL interface cameras, designe
 
 | Camera Model | Hardware Platform | Manufacturer | Kernel Version | GMSL Adapter Board | Minimum Driver Version | Recommended Driver Version |
 | ------------ | ----------------- | ------------ | ---------------- | ------------------ | ---------------------- | -------------------------- |
-| Gemini 335Lg / Gemini 338Lg | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.0.00 | V1.2.21 |
-| Gemini 345Lg | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.10 | V1.2.21 |
-| Gemini 305G | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.12 | V1.2.21 |
-| Gemini 301G / Gemini 309G | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.17 | V1.2.21 |
+| Gemini 335Lg / Gemini 338Lg | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.0.00 | V1.2.21 (JP6.0/JP7.2) / V1.2.25 (JP6.2) |
+| Gemini 345Lg | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.10 | V1.2.21 (JP6.0/JP7.2) / V1.2.25 (JP6.2) |
+| Gemini 305G | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.12 | V1.2.21 (JP6.0/JP7.2) / V1.2.25 (JP6.2) |
+| Gemini 301G / Gemini 309G | Jetson AGX Orin DevKit / Orin NX DevKit / Thor (D317 / MIC-742 / MIC-743) | NVIDIA | Jetpack 6.0 / 6.2 / 7.2 | FG96-8CH-V2.1 (MAX9296) / FG96-2CH (MAX9296) / Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712) / MIC-FG-8G (MAX96712) / FG12-16CH (MAX96712) / D317 GM (MAX96712) | V1.2.17 | V1.2.21 (JP6.0/JP7.2) / V1.2.25 (JP6.2) |
+| P157G / P257G | Jetson AGX Orin DevKit | NVIDIA | Jetpack 6.2 | FG96-8CH-V2.1 (MAX9296) / FG12-16CH (MAX96712) | V1.2.25 | V1.2.25 |
 
-> Note: The Thor platform (D317 / MIC-742 / MIC-743) and the FG12-16CH and D317 GM adapter boards are supported starting from JetPack 7.2 (driver v1.2.21). The obcam-thin driver variant (userspace-controlled SerDes) is available for the FG96 and Leopard LI-JAG-ADP-GMSL2-8CH boards.
+> Note: Support for the Thor platform (D317 / MIC-742 / MIC-743) and the D317 GM adapter board starts with JetPack 7.2 (driver v1.2.21). The FG12-16CH adapter board is supported on JetPack 6.2 (driver v1.2.25) and JetPack 7.2 (driver v1.2.21). The FG96 and Leopard LI-JAG-ADP-GMSL2-8CH adapter boards support the obcam-thin driver, which requires SerDes configuration in userspace.
 
 
 ## GMSL Integration Procedures
@@ -52,7 +53,7 @@ The diagram above illustrates a complete hardware connection setup for GMSL came
 Orbbec has adapted various deserializer chips such as MAX9296/96712. For detailed hardware design specifications and instructions, please refer to [Hardware Design Guide](./doc/GMSL%20Camera%20Board%20Hardware%20Design%20Guide.pdf).
 
 ### Software Driver Installation
-Orbbec has adapted the G300 series cameras (Gemini 335Lg, Gemini 345Lg, Gemini 305G, Gemini 301G, and Dabai AL) for different platforms and deserializer chips. For each platform, pre-compiled binaries, source code patches, and kernel source code are provided to facilitate integration for various customers. Developers and customers should select the appropriate driver installation method based on their carrier board, software version, and deserializer chip model.
+Orbbec supports G300 series cameras (Gemini 335Lg, Gemini 338Lg, Gemini 345Lg, Gemini 305G, Gemini 301G, Gemini 309G, and Dabai AL) across a range of hardware platforms and deserializer chips. Depending on the platform, Orbbec provides precompiled drivers, source code patches, or kernel source code. Choose the installation method that matches your carrier board, software version, and deserializer model.
 
 - **Orbbec G300 Series GMSL Camera Driver Quick Start Guide**
   - For a complete build, installation, device tree adaptation, and verification flow, refer to the [Orbbec G300 Series GMSL Camera Driver Quick Start Guide](./doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md).
